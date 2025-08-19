@@ -9,4 +9,11 @@
 ### Running Locally
 1. Build the project:
    ```bash
-   ./mvnw clean package
+   ./mvnw clean package 
+
+   ## Database Setup (Non-Docker)
+
+1. Install PostgreSQL 15+ manually
+2. Create the database:
+   ```bash
+   psql -U postgres -c "CREATE DATABASE familydb;"

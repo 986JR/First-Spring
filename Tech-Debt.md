@@ -10,3 +10,6 @@
    - Cleared local repository and updated Maven wrapper
    - Action: Monitor if issues persist during next steps
    
+   ## Future Docker Integration
+- [ ] Revisit Docker setup after WSL/Kali issues resolved
+- [ ] Maintain compatibility with local PostgreSQL
