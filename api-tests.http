@@ -1,0 +1,105 @@
+### Create Member
+POST http://localhost:8080/api/v1/members
+X-API-Key: your-api-key-here
+Content-Type: application/json
+
+{
+  "fullName": "John Doe",
+  "email": "john.doe@example.com",
+  "phone": "1234567890"
+}
+
+### Get Member by ID
+GET http://localhost:8080/api/v1/members/{{memberId}}
+X-API-Key: your-api-key-here
+
+### Get All Members
+GET http://localhost:8080/api/v1/members?page=0&size=10&sortBy=createdAt&sortDir=desc
+X-API-Key: your-api-key-here
+
+### Update Member
+PUT http://localhost:8080/api/v1/members/{{memberId}}
+X-API-Key: your-api-key-here
+Content-Type: application/json
+
+{
+  "fullName": "John Smith",
+  "email": "john.smith@example.com",
+  "phone": "1234567890"
+}
+
+### Delete Member
+DELETE http://localhost:8080/api/v1/members/{{memberId}}
+X-API-Key: your-api-key-here
+
+### Create Property
+POST http://localhost:8080/api/v1/properties
+X-API-Key: your-api-key-here
+Content-Type: application/json
+
+{
+  "memberId": "{{memberId}}",
+  "title": "Family Home",
+  "description": "Beautiful family home in the suburbs",
+  "location": "123 Main St, Anytown, USA",
+  "status": "ACTIVE",
+  "estimatedValue": 500000.00
+}
+
+### Get Property by ID
+GET http://localhost:8080/api/v1/properties/{{propertyId}}
+X-API-Key: your-api-key-here
+
+### Get All Properties
+GET http://localhost:8080/api/v1/properties?page=0&size=10&sortBy=createdAt&sortDir=desc
+X-API-Key: your-api-key-here
+
+### Get Properties by Member ID
+GET http://localhost:8080/api/v1/properties?memberId={{memberId}}&page=0&size=10
+X-API-Key: your-api-key-here
+
+### Get Properties by Status
+GET http://localhost:8080/api/v1/properties?status=ACTIVE&page=0&size=10
+X-API-Key: your-api-key-here
+
+### Get Properties by Location
+GET http://localhost:8080/api/v1/properties?location=Main&page=0&size=10
+X-API-Key: your-api-key-here
+
+### Update Property
+PUT http://localhost:8080/api/v1/properties/{{propertyId}}
+X-API-Key: your-api-key-here
+Content-Type: application/json
+
+{
+  "memberId": "{{memberId}}",
+  "title": "Updated Family Home",
+  "description": "Beautiful family home in the suburbs - updated",
+  "location": "123 Main St, Anytown, USA",
+  "status": "ACTIVE",
+  "estimatedValue": 550000.00
+}
+
+### Delete Property
+DELETE http://localhost:8080/api/v1/properties/{{propertyId}}
+X-API-Key: your-api-key-here
+
+### Test Unauthorized Access
+GET http://localhost:8080/api/v1/members
+Content-Type: application/json
+
+### Test Invalid API Key
+GET http://localhost:8080/api/v1/members
+X-API-Key: invalid-key
+Content-Type: application/json
+
+### Test Validation Error
+POST http://localhost:8080/api/v1/members
+X-API-Key: your-api-key-here
+Content-Type: application/json
+
+{
+  "fullName": "",
+  "email": "invalid-email",
+  "phone": ""
+}
